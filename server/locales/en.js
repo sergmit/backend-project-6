@@ -180,6 +180,8 @@ export default {
 					allStatuses: "All statuses",
 					executorFilter: "Executor",
 					allExecutors: "All executors",
+					labelFilter: "Label",
+					allLabels: "All labels",
 				},
 				new: {
 					title: "Create task",

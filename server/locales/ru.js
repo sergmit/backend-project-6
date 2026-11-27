@@ -180,6 +180,8 @@ export default {
 					allStatuses: "Все статусы",
 					executorFilter: "Исполнитель",
 					allExecutors: "Все исполнители",
+					labelFilter: "Метка",
+					allLabels: "Все метки",
 				},
 				new: {
 					title: "Создание задачи",

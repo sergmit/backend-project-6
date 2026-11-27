@@ -1,6 +1,6 @@
 // @ts-check
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, exists } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { taskLabels, tasks } from "../db/schema.js";
 
@@ -40,7 +40,7 @@ const insertTaskLabels = async (client, taskId, labelIds) => {
 };
 
 export const findTasks = async (options = {}) => {
-	const { creatorId, statusId, executorId } = options;
+	const { creatorId, statusId, executorId, labelId } = options;
 
 	return await db.query.tasks.findMany({
 		where: (tasks, { eq }) => {
@@ -53,6 +53,21 @@ export const findTasks = async (options = {}) => {
 			}
 			if (executorId) {
 				conditions.push(eq(tasks.executorId, executorId));
+			}
+			if (labelId) {
+				conditions.push(
+					exists(
+						db
+							.select({ taskId: taskLabels.taskId })
+							.from(taskLabels)
+							.where(
+								and(
+									eq(taskLabels.taskId, tasks.id),
+									eq(taskLabels.labelId, labelId),
+								),
+							),
+					),
+				);
 			}
 			return and(...conditions);
 		},

@@ -9,7 +9,8 @@ import {
 	it,
 } from "@jest/globals";
 import { db } from "../server/db/index.js";
-import { taskStatuses, tasks, users } from "../server/db/schema.js";
+import { labels, taskStatuses, tasks, users } from "../server/db/schema.js";
+import { createLabel } from "../server/lib/labels.js";
 import { createStatus } from "../server/lib/statuses.js";
 import { createTask, findTasks } from "../server/lib/tasks.js";
 import { createUser, findUserByEmail } from "../server/lib/users.js";
@@ -24,6 +25,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
 	await db.delete(tasks);
+	await db.delete(labels);
 	await db.delete(taskStatuses);
 	await db.delete(users);
 	await app.close();
@@ -31,6 +33,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
 	await db.delete(tasks);
+	await db.delete(labels);
 	await db.delete(taskStatuses);
 	await db.delete(users);
 });
@@ -227,6 +230,73 @@ describe("findTasks filters", () => {
 
 		expect(result).toHaveLength(3);
 	});
+
+	const createLabelFixture = async () => {
+		const alice = await createUser({
+			email: "alice@example.com",
+			password: "secret123",
+			firstName: "Alice",
+			lastName: "Anderson",
+		});
+		const todo = await createStatus({ name: "Todo" });
+		const frontend = await createLabel({ name: "frontend" });
+		const backend = await createLabel({ name: "backend" });
+
+		await createTask({
+			name: "Frontend task",
+			statusId: todo.id,
+			creatorId: alice.id,
+			labelIds: [frontend.id],
+		});
+		await createTask({
+			name: "Fullstack task",
+			statusId: todo.id,
+			creatorId: alice.id,
+			labelIds: [frontend.id, backend.id],
+		});
+		await createTask({
+			name: "Unlabeled task",
+			statusId: todo.id,
+			creatorId: alice.id,
+		});
+
+		return { alice, todo, frontend, backend };
+	};
+
+	it("filters tasks by label", async () => {
+		const { frontend } = await createLabelFixture();
+
+		const result = await findTasks({ labelId: frontend.id });
+
+		expect(taskNames(result)).toEqual(["Frontend task", "Fullstack task"]);
+	});
+
+	it("returns an empty list when no task has the label", async () => {
+		await createLabelFixture();
+		const unused = await createLabel({ name: "unused" });
+
+		const result = await findTasks({ labelId: unused.id });
+
+		expect(result).toHaveLength(0);
+	});
+
+	it("combines the label filter with other filters", async () => {
+		const { alice, todo, backend } = await createLabelFixture();
+
+		const result = await findTasks({
+			creatorId: alice.id,
+			statusId: todo.id,
+			labelId: backend.id,
+		});
+		const emptyResult = await findTasks({
+			creatorId: alice.id,
+			executorId: alice.id,
+			labelId: backend.id,
+		});
+
+		expect(taskNames(result)).toEqual(["Fullstack task"]);
+		expect(emptyResult).toHaveLength(0);
+	});
 });
 
 describe("GET /tasks filters", () => {
@@ -249,25 +319,30 @@ describe("GET /tasks filters", () => {
 		});
 		const todo = await createStatus({ name: "Todo" });
 		const done = await createStatus({ name: "Done" });
+		const frontend = await createLabel({ name: "frontend" });
+		const backend = await createLabel({ name: "backend" });
 
 		await createTask({
 			name: "Owner todo",
 			statusId: todo.id,
 			creatorId: owner.id,
+			labelIds: [frontend.id],
 		});
 		await createTask({
 			name: "Owner done by other",
 			statusId: done.id,
 			creatorId: owner.id,
 			executorId: other.id,
+			labelIds: [backend.id],
 		});
 		await createTask({
 			name: "Other todo",
 			statusId: todo.id,
 			creatorId: other.id,
+			labelIds: [frontend.id, backend.id],
 		});
 
-		return { cookie, owner, other, todo, done };
+		return { cookie, owner, other, todo, done, frontend, backend };
 	};
 
 	const getTasksPage = (
@@ -364,6 +439,61 @@ describe("GET /tasks filters", () => {
 		const { cookie } = await setupPage();
 
 		const res = await getTasksPage("/tasks?statusId=not-a-number", cookie);
+
+		expect(res.statusCode).toBe(200);
+		expect(res.body).toContain("Owner todo");
+		expect(res.body).toContain("Owner done by other");
+		expect(res.body).toContain("Other todo");
+	});
+
+	it("filters tasks by label", async () => {
+		const { cookie, frontend } = await setupPage();
+
+		const res = await getTasksPage(`/tasks?labelId=${frontend.id}`, cookie);
+
+		expect(res.statusCode).toBe(200);
+		expect(res.body).toContain("Owner todo");
+		expect(res.body).toContain("Other todo");
+		expect(res.body).not.toContain("Owner done by other");
+	});
+
+	it("combines the label filter with myTasks", async () => {
+		const { cookie, backend } = await setupPage();
+
+		const res = await getTasksPage(
+			`/tasks?myTasks=true&labelId=${backend.id}`,
+			cookie,
+		);
+
+		expect(res.statusCode).toBe(200);
+		expect(res.body).toContain("Owner done by other");
+		expect(res.body).not.toContain("Owner todo");
+		expect(res.body).not.toContain("Other todo");
+	});
+
+	it("renders the empty state when the label matches nothing", async () => {
+		const { cookie } = await setupPage();
+
+		const res = await getTasksPage("/tasks?labelId=9999", cookie);
+
+		expect(res.statusCode).toBe(200);
+		expect(res.body).toContain("No tasks yet");
+	});
+
+	it("marks the active label filter as selected", async () => {
+		const { cookie, frontend } = await setupPage();
+
+		const res = await getTasksPage(`/tasks?labelId=${frontend.id}`, cookie);
+
+		expect(res.statusCode).toBe(200);
+		expect(res.body).toContain('name="labelId"');
+		expect(res.body).toContain(`value="${frontend.id}" selected`);
+	});
+
+	it("ignores an invalid label id", async () => {
+		const { cookie } = await setupPage();
+
+		const res = await getTasksPage("/tasks?labelId=not-a-number", cookie);
 
 		expect(res.statusCode).toBe(200);
 		expect(res.body).toContain("Owner todo");

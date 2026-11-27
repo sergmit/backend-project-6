@@ -34,22 +34,27 @@ export default (app) => {
 		const myTasks = req.query.myTasks === "true";
 		const statusId = parseId(req.query.statusId);
 		const executorId = parseId(req.query.executorId);
-		const [tasks, taskStatuses, users] = await Promise.all([
+		const labelId = parseId(req.query.labelId);
+		const [tasks, taskStatuses, users, labels] = await Promise.all([
 			findTasks({
 				creatorId: myTasks ? req.user.id : undefined,
 				statusId: statusId ?? undefined,
 				executorId: executorId ?? undefined,
+				labelId: labelId ?? undefined,
 			}),
 			findStatuses(),
 			findUsers(),
+			findLabels(),
 		]);
 		await reply.render("tasks/index", {
 			tasks,
 			myTasks,
 			statusId,
 			executorId,
+			labelId,
 			taskStatuses,
 			users,
+			labels,
 		});
 	};
 

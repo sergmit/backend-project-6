@@ -26,6 +26,15 @@
         </select>
       </div>
       <div class="col-12">
+        <label class="visually-hidden" for="labelId"><%= it.t('views.tasks.index.labelFilter') %></label>
+        <select class="form-select" id="labelId" name="labelId">
+          <option value=""><%= it.t('views.tasks.index.allLabels') %></option>
+          <% it.labels.forEach((label) => { %>
+            <option value="<%= label.id %>" <%= it.labelId === label.id ? 'selected' : '' %>><%= label.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="col-12">
         <button type="submit" class="btn btn-outline-primary"><%= it.t('views.tasks.index.load') %></button>
       </div>
     </form>
