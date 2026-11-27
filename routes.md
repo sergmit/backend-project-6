@@ -17,8 +17,10 @@
 | GET | `/users/:id/edit` | `editUser` | Форма редактирования `users/edit` (только свой) | `server/routes/users.js:131` |
 | PATCH | `/users/:id` | `updateUser` | Обновление профиля (только свой) → `/users/:id` | `server/routes/users.js:152` |
 | GET | `/sessions/new` | `newSession` | Форма входа `session/new` | `server/routes/session.js:7` |
-| POST | `/sessions` | `createSession` | Аутентификация (passport form) → `/` | `server/routes/session.js:11` |
-| DELETE | `/session` | `deleteSession` | Выход из системы (только для авторизованных) → `/` | `server/routes/session.js:25` |
+| GET | `/session/new` | — | Alias формы входа (совместимость с Hexlet) | `server/routes/session.js:10` |
+| POST | `/sessions` | `createSession` | Аутентификация (passport form) → `/` | `server/routes/session.js:13` |
+| POST | `/session` | — | Alias аутентификации (совместимость с Hexlet) | `server/routes/session.js:27` |
+| DELETE | `/session` | `deleteSession` | Выход из системы (только для авторизованных) → `/` | `server/routes/session.js:40` |
 | GET | `/statuses` | `statuses` | Список статусов `statuses/index` (только для авторизованных) | `server/routes/statuses.js:26` |
 | GET | `/statuses/new` | `newStatus` | Форма создания статуса `statuses/new` (только для авторизованных) | `server/routes/statuses.js:34` |
 | POST | `/statuses` | `createStatus` | Валидация и создание статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:41` |

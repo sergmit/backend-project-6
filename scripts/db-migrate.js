@@ -8,7 +8,7 @@ import { db } from "../server/db/index.js";
 
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
-const host = process.env.DATABASE_HOST ?? "localhost";
+const host = process.env.DATABASE_HOST ?? "db";
 const port = Number(process.env.DATABASE_PORT ?? 5432);
 
 const reachable = await new Promise((resolve) => {
