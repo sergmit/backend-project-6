@@ -174,6 +174,12 @@ export default {
 					confirmDelete: "Вы уверены?",
 					notOwner: "Только владелец может изменять/удалять",
 					loginRequired: "Пожалуйста, войдите чтобы создать задачу",
+					myTasks: "Мои задачи",
+					load: "Загрузить",
+					statusFilter: "Статус",
+					allStatuses: "Все статусы",
+					executorFilter: "Исполнитель",
+					allExecutors: "Все исполнители",
 				},
 				new: {
 					title: "Создание задачи",

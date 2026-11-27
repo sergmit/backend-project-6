@@ -1,6 +1,6 @@
 // @ts-check
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { taskLabels, tasks } from "../db/schema.js";
 
@@ -39,8 +39,23 @@ const insertTaskLabels = async (client, taskId, labelIds) => {
 		.values(labelIds.map((labelId) => ({ taskId, labelId })));
 };
 
-export const findTasks = async () => {
+export const findTasks = async (options = {}) => {
+	const { creatorId, statusId, executorId } = options;
+
 	return await db.query.tasks.findMany({
+		where: (tasks, { eq }) => {
+			const conditions = [];
+			if (creatorId) {
+				conditions.push(eq(tasks.creatorId, creatorId));
+			}
+			if (statusId) {
+				conditions.push(eq(tasks.statusId, statusId));
+			}
+			if (executorId) {
+				conditions.push(eq(tasks.executorId, executorId));
+			}
+			return and(...conditions);
+		},
 		orderBy: (tasks, { asc }) => [asc(tasks.createdAt), asc(tasks.id)],
 		with: {
 			status: true,

@@ -31,13 +31,13 @@
 | GET | `/labels/:id/edit` | `editLabel` | Форма редактирования метки `labels/edit` (только для авторизованных) | `server/routes/labels.js:59` |
 | PATCH | `/labels/:id` | `updateLabel` | Обновление метки → `/labels` (только для авторизованных) | `server/routes/labels.js:74` |
 | DELETE | `/labels/:id` | `deleteLabel` | Удаление метки → `/labels` (только для авторизованных) | `server/routes/labels.js:103` |
-| GET | `/tasks` | `tasks` | Список задач `tasks/index` (только для авторизованных) | `server/routes/tasks.js:145` |
-| GET | `/tasks/new` | `newTask` | Форма создания задачи `tasks/new` (только для авторизованных) | `server/routes/tasks.js:146` |
-| POST | `/tasks` | `createTask` | Валидация и создание задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:151` |
-| GET | `/tasks/:id` | `showTask` | Просмотр задачи `tasks/show` (только для авторизованных) | `server/routes/tasks.js:156` |
-| GET | `/tasks/:id/edit` | `editTask` | Форма редактирования задачи `tasks/edit` (только для авторизованных) | `server/routes/tasks.js:161` |
-| PATCH | `/tasks/:id` | `updateTask` | Обновление задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:166` |
-| DELETE | `/tasks/:id` | `deleteTask` | Удаление задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:171` |
+| GET | `/tasks` | `tasks` | Список задач `tasks/index` (только для авторизованных); query `?myTasks=true` — фильтр по текущему пользователю, `?statusId=<id>` — фильтр по статусу, `?executorId=<id>` — фильтр по исполнителю | `server/routes/tasks.js:163` |
+| GET | `/tasks/new` | `newTask` | Форма создания задачи `tasks/new` (только для авторизованных) | `server/routes/tasks.js:164` |
+| POST | `/tasks` | `createTask` | Валидация и создание задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:169` |
+| GET | `/tasks/:id` | `showTask` | Просмотр задачи `tasks/show` (только для авторизованных) | `server/routes/tasks.js:174` |
+| GET | `/tasks/:id/edit` | `editTask` | Форма редактирования задачи `tasks/edit` (только для авторизованных) | `server/routes/tasks.js:179` |
+| PATCH | `/tasks/:id` | `updateTask` | Обновление задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:184` |
+| DELETE | `/tasks/:id` | `deleteTask` | Удаление задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:189` |
 
 ## Статические файлы
 

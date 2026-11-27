@@ -174,6 +174,12 @@ export default {
 					confirmDelete: "Are you sure?",
 					notOwner: "Only owner can edit/delete",
 					loginRequired: "Please log in to create a task",
+					myTasks: "My tasks",
+					load: "Load",
+					statusFilter: "Status",
+					allStatuses: "All statuses",
+					executorFilter: "Executor",
+					allExecutors: "All executors",
 				},
 				new: {
 					title: "Create task",

@@ -18,6 +18,7 @@ import { db } from "./db/index.js";
 import getHelpers from "./helpers/index.js";
 import methodOverride from "./lib/methodOverride.js";
 import FormStrategy from "./lib/passportStrategies/FormStrategy.js";
+import { setupErrorTracking } from "./lib/sentry.js";
 import { findUserById } from "./lib/users.js";
 import en from "./locales/en.js";
 import ru from "./locales/ru.js";
@@ -25,6 +26,10 @@ import ru from "./locales/ru.js";
 import addRoutes from "./routes/index.js";
 
 const __dirname = fileURLToPath(path.dirname(import.meta.url));
+
+// Инициализируем мониторинг ошибок до старта сервера: SDK подписывается на
+// diagnostics channel Fastify при инициализации. Без SENTRY_DSN — no-op.
+setupErrorTracking();
 
 const setUpViews = (app) => {
 	const helpers = getHelpers(app);

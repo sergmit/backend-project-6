@@ -1,3 +1,37 @@
+<div class="row mb-3">
+  <div class="col-12">
+    <form method="get" action="<%= it.route('tasks') %>" class="row row-cols-lg-auto g-3 align-items-center">
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="myTasks" name="myTasks" value="true" <%= it.myTasks ? 'checked' : '' %>>
+          <label class="form-check-label" for="myTasks"><%= it.t('views.tasks.index.myTasks') %></label>
+        </div>
+      </div>
+      <div class="col-12">
+        <label class="visually-hidden" for="statusId"><%= it.t('views.tasks.index.statusFilter') %></label>
+        <select class="form-select" id="statusId" name="statusId">
+          <option value=""><%= it.t('views.tasks.index.allStatuses') %></option>
+          <% it.taskStatuses.forEach((status) => { %>
+            <option value="<%= status.id %>" <%= it.statusId === status.id ? 'selected' : '' %>><%= status.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="visually-hidden" for="executorId"><%= it.t('views.tasks.index.executorFilter') %></label>
+        <select class="form-select" id="executorId" name="executorId">
+          <option value=""><%= it.t('views.tasks.index.allExecutors') %></option>
+          <% it.users.forEach((user) => { %>
+            <option value="<%= user.id %>" <%= it.executorId === user.id ? 'selected' : '' %>><%= user.firstName %> <%= user.lastName %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-outline-primary"><%= it.t('views.tasks.index.load') %></button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="row">
   <div class="col-12">
     <% if (it.tasks.length === 0) { %>

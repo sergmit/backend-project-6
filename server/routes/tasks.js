@@ -30,9 +30,27 @@ export default (app) => {
 		await reply.render(view, { entity, errors, taskStatuses, users, labels });
 	};
 
-	const getTasks = async (_req, reply) => {
-		const tasks = await findTasks();
-		await reply.render("tasks/index", { tasks });
+	const getTasks = async (req, reply) => {
+		const myTasks = req.query.myTasks === "true";
+		const statusId = parseId(req.query.statusId);
+		const executorId = parseId(req.query.executorId);
+		const [tasks, taskStatuses, users] = await Promise.all([
+			findTasks({
+				creatorId: myTasks ? req.user.id : undefined,
+				statusId: statusId ?? undefined,
+				executorId: executorId ?? undefined,
+			}),
+			findStatuses(),
+			findUsers(),
+		]);
+		await reply.render("tasks/index", {
+			tasks,
+			myTasks,
+			statusId,
+			executorId,
+			taskStatuses,
+			users,
+		});
 	};
 
 	const newTask = async (_req, reply) => {
