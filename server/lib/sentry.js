@@ -3,11 +3,11 @@
 import * as Sentry from "@sentry/node";
 
 /**
- * Включает отправку ошибок в Bugsink.
+ * Включает отправку ошибок в Sentry.
  *
- * Bugsink совместим с протоколом Sentry, поэтому используется официальный
- * SDK @sentry/node: достаточно указать DSN проекта из веб-интерфейса Bugsink.
- * Без SENTRY_DSN (локальная разработка, тесты) SDK не инициализируется.
+ * Используется официальный SDK @sentry/node: достаточно указать DSN проекта
+ * из веб-интерфейса Sentry. Без SENTRY_DSN (локальная разработка, тесты) SDK
+ * не инициализируется.
  *
  * Ошибки Fastify SDK перехватывает сам через diagnostics channel
  * (`tracing:fastify.request.handler:error`), отдельный error handler не нужен.
@@ -24,7 +24,7 @@ export const setupErrorTracking = () => {
 	Sentry.init({
 		dsn,
 		environment: process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV,
-		// Bugsink хранит только ошибки, performance-трейсы ему не нужны
+		// Отправляем только ошибки, performance-трейсы не нужны
 		tracesSampleRate: 0,
 	});
 
