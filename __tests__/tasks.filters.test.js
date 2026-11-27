@@ -417,7 +417,7 @@ describe("GET /tasks filters", () => {
 		);
 
 		expect(res.statusCode).toBe(200);
-		expect(res.body).toContain("No tasks yet");
+		expect(res.body).toContain("Задач пока нет");
 	});
 
 	it("marks the active filters as selected", async () => {
@@ -477,7 +477,7 @@ describe("GET /tasks filters", () => {
 		const res = await getTasksPage("/tasks?labelId=9999", cookie);
 
 		expect(res.statusCode).toBe(200);
-		expect(res.body).toContain("No tasks yet");
+		expect(res.body).toContain("Задач пока нет");
 	});
 
 	it("marks the active label filter as selected", async () => {

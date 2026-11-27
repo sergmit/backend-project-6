@@ -2,11 +2,13 @@
 
 import i18next from "i18next";
 import _ from "lodash";
+import { getDbErrorCode } from "../lib/dbErrors.js";
 import {
 	createLabel,
 	deleteLabel,
 	findLabelById,
 	findLabels,
+	isLabelLinked,
 	updateLabel,
 } from "../lib/labels.js";
 import { labelSchema, validate } from "../lib/validation.js";
@@ -111,8 +113,21 @@ export default (app) => {
 					return;
 				}
 
-				await deleteLabel(id);
-				req.flash("success", i18next.t("flash.labels.delete.success"));
+				if (await isLabelLinked(id)) {
+					req.flash("error", i18next.t("flash.labels.delete.error"));
+					reply.redirect(app.reverse("labels"));
+					return;
+				}
+
+				try {
+					await deleteLabel(id);
+					req.flash("success", i18next.t("flash.labels.delete.success"));
+				} catch (err) {
+					if (getDbErrorCode(err) !== "23503") {
+						throw err;
+					}
+					req.flash("error", i18next.t("flash.labels.delete.error"));
+				}
 				reply.redirect(app.reverse("labels"));
 			},
 		);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
-    <title>Hexlet Fastify Boilerplate</title>
+    <title><%= it.t('appName') %></title>
     <script src="<%= it.assetPath('main.js') %>"></script>
     <link href="<%= it.assetPath('main.css') %>" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -9,7 +9,7 @@
   <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
       <div class="container-fluid">
-        <a class="navbar-brand" href="<%= it.route('root') %>">TaskManager</a>
+        <a class="navbar-brand" href="<%= it.route('root') %>"><%= it.t('appName') %></a>
 
         <div class="collapse navbar-collapse" id="navbarToggleExternalContent">
           <div class="container-fluid">

@@ -148,7 +148,7 @@ describe("GET /statuses", () => {
 		});
 
 		expect(res.statusCode).toBe(200);
-		expect(res.body).toContain("No statuses yet");
+		expect(res.body).toContain("Статусов пока нет");
 	});
 });
 
@@ -198,7 +198,7 @@ describe("POST /statuses", () => {
 		const res = await postForm("/statuses", { name: "   " }, cookie);
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("Name is required");
+		expect(res.body).toContain("Введите наименование");
 
 		const statuses = await db.query.taskStatuses.findMany();
 		expect(statuses).toHaveLength(0);
@@ -219,7 +219,7 @@ describe("POST /statuses", () => {
 
 		expect(pageRes.statusCode).toBe(200);
 		expect(pageRes.body).toContain("alert-success");
-		expect(pageRes.body).toContain("Status created successfully");
+		expect(pageRes.body).toContain("Статус успешно создан");
 	});
 });
 
@@ -292,7 +292,7 @@ describe("PATCH /statuses/:id", () => {
 		const res = await patchForm(`/statuses/${status.id}`, { name: "" }, cookie);
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("Name is required");
+		expect(res.body).toContain("Введите наименование");
 
 		const unchanged = await db.query.taskStatuses.findFirst({
 			where: eq(taskStatuses.id, status.id),

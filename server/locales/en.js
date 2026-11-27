@@ -2,7 +2,7 @@
 
 export default {
 	translation: {
-		appName: "Fastify Boilerplate",
+		appName: "Task Manager",
 		flash: {
 			session: {
 				create: {
@@ -23,6 +23,7 @@ export default {
 				},
 				delete: {
 					success: "User deleted successfully",
+					error: "Failed to delete user: it is used in tasks",
 				},
 			},
 			statuses: {
@@ -36,6 +37,7 @@ export default {
 				},
 				delete: {
 					success: "Status deleted",
+					error: "Failed to delete status: it is used in tasks",
 				},
 			},
 			labels: {
@@ -49,6 +51,7 @@ export default {
 				},
 				delete: {
 					success: "Label deleted",
+					error: "Failed to delete label: it is used in tasks",
 				},
 			},
 			tasks: {
@@ -160,6 +163,11 @@ export default {
 				status: "Status",
 				labels: "Labels",
 				labelsHint: "Click labels to select several",
+				selectStatus: "Select status",
+				noExecutor: "No executor",
+				cancel: "Cancel",
+				noDescription: "No description",
+				by: "by",
 				creator: "Creator",
 				executor: "Executor",
 				createdAt: "Created at",

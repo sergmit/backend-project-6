@@ -269,7 +269,7 @@ describe("PATCH /users/:id", () => {
 
 		expect(pageRes.statusCode).toBe(200);
 		expect(pageRes.body).toContain("alert-success");
-		expect(pageRes.body).toContain("User updated successfully");
+		expect(pageRes.body).toContain("Пользователь успешно обновлён");
 	});
 
 	it("rejects an invalid email and keeps the submitted values", async () => {
@@ -288,7 +288,7 @@ describe("PATCH /users/:id", () => {
 		);
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("Invalid email");
+		expect(res.body).toContain("Некорректный email");
 		expect(res.body).toContain('value="not-an-email"');
 		expect(res.body).toContain('value="Jane"');
 	});
@@ -315,7 +315,7 @@ describe("PATCH /users/:id", () => {
 		);
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("This email is already taken");
+		expect(res.body).toContain("Этот email уже занят");
 
 		const unchanged = await db.query.users.findFirst({
 			where: eq(users.id, user?.id ?? 0),

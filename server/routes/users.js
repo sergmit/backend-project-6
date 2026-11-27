@@ -2,6 +2,7 @@
 
 import i18next from "i18next";
 import _ from "lodash";
+import { getDbErrorCode } from "../lib/dbErrors.js";
 import {
 	createUser,
 	deleteUser,
@@ -62,7 +63,7 @@ export default (app) => {
 			try {
 				await createUser(value);
 			} catch (err) {
-				if (err?.code === "23505") {
+				if (getDbErrorCode(err) === "23505") {
 					reply.code(422);
 					await reply.render("users/new", {
 						entity,
@@ -94,8 +95,17 @@ export default (app) => {
 					return;
 				}
 
-				await deleteUser(id);
-				req.flash("success", i18next.t("flash.users.delete.success"));
+				try {
+					await deleteUser(id);
+					req.flash("success", i18next.t("flash.users.delete.success"));
+				} catch (err) {
+					if (getDbErrorCode(err) !== "23503") {
+						throw err;
+					}
+					req.flash("error", i18next.t("flash.users.delete.error"));
+					reply.redirect(app.reverse("users"));
+					return;
+				}
 
 				if (req.user?.id === id) {
 					await req.logout();
@@ -191,7 +201,7 @@ export default (app) => {
 				try {
 					await updateUser(id, value);
 				} catch (err) {
-					if (err?.code === "23505") {
+					if (getDbErrorCode(err) === "23505") {
 						reply.code(422);
 						await reply.render("users/edit", {
 							entity: { ...user, ...entity },

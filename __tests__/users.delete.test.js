@@ -210,7 +210,7 @@ describe("DELETE /users/:id", () => {
 
 		expect(pageRes.statusCode).toBe(200);
 		expect(pageRes.body).toContain("alert-success");
-		expect(pageRes.body).toContain("User deleted successfully");
+		expect(pageRes.body).toContain("Пользователь успешно удалён");
 	});
 
 	it("logs the current user out when deleting their own account", async () => {

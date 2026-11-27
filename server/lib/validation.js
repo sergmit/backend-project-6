@@ -41,9 +41,9 @@ export const registrationSchema = yup.object({
 	email: yup
 		.string()
 		.trim()
-		.required("Email is required")
-		.email("Invalid email"),
-	password: yup.string().required("Password is required"),
+		.required("Введите email")
+		.email("Некорректный email"),
+	password: yup.string().required("Введите пароль"),
 	firstName: yup.string().trim().nullable().notRequired(),
 	lastName: yup.string().trim().nullable().notRequired(),
 });
@@ -52,8 +52,8 @@ export const updateUserSchema = yup.object({
 	email: yup
 		.string()
 		.trim()
-		.required("Email is required")
-		.email("Invalid email"),
+		.required("Введите email")
+		.email("Некорректный email"),
 	firstName: yup.string().trim().nullable().notRequired(),
 	lastName: yup.string().trim().nullable().notRequired(),
 });
@@ -62,26 +62,26 @@ export const taskStatusSchema = yup.object({
 	name: yup
 		.string()
 		.trim()
-		.required("Name is required")
-		.min(1, "Name must be at least 1 character"),
+		.required("Введите наименование")
+		.min(1, "Введите наименование"),
 });
 
 export const labelSchema = yup.object({
 	name: yup
 		.string()
 		.trim()
-		.required("Name is required")
-		.min(1, "Name must be at least 1 character"),
+		.required("Введите наименование")
+		.min(1, "Введите наименование"),
 });
 
 export const taskSchema = yup.object({
 	name: yup
 		.string()
 		.trim()
-		.required("Name is required")
-		.min(1, "Name must be at least 1 character"),
+		.required("Введите название")
+		.min(1, "Введите название"),
 	description: yup.string().nullable().notRequired(),
-	statusId: yup.number().required("Status is required"),
+	statusId: yup.number().required("Выберите статус"),
 	executorId: yup
 		.number()
 		.nullable()

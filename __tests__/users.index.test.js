@@ -97,7 +97,7 @@ describe("GET /users", () => {
 		expect(res.body).not.toContain(`action="/users/${other.id}"`);
 		expect(res.body).not.toContain('name="_method"');
 		expect(res.body).not.toContain('value="DELETE"');
-		expect(res.body).not.toContain("Delete");
+		expect(res.body).not.toContain("Удалить");
 	});
 
 	it("renders all users with delete buttons for an authenticated user", async () => {
@@ -128,7 +128,7 @@ describe("GET /users", () => {
 		expect(res.body).toContain(`action="/users/${other.id}"`);
 		expect(res.body).toContain('name="_method"');
 		expect(res.body).toContain('value="DELETE"');
-		expect(res.body).toContain("Delete");
+		expect(res.body).toContain("Удалить");
 	});
 
 	it("adds a users link to the navigation for authenticated users", async () => {
@@ -145,7 +145,7 @@ describe("GET /users", () => {
 
 		expect(res.statusCode).toBe(200);
 		expect(res.body).toContain('href="/users"');
-		expect(res.body).toContain("Users");
+		expect(res.body).toContain("Пользователи");
 	});
 
 	it("shows the users link to anonymous users", async () => {
@@ -153,6 +153,6 @@ describe("GET /users", () => {
 
 		expect(res.statusCode).toBe(200);
 		expect(res.body).toContain('href="/users"');
-		expect(res.body).toContain("Users");
+		expect(res.body).toContain("Пользователи");
 	});
 });

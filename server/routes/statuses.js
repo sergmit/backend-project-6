@@ -2,6 +2,7 @@
 
 import i18next from "i18next";
 import _ from "lodash";
+import { getDbErrorCode } from "../lib/dbErrors.js";
 import {
 	createStatus,
 	deleteStatus,
@@ -111,8 +112,15 @@ export default (app) => {
 					return;
 				}
 
-				await deleteStatus(id);
-				req.flash("success", i18next.t("flash.statuses.delete.success"));
+				try {
+					await deleteStatus(id);
+					req.flash("success", i18next.t("flash.statuses.delete.success"));
+				} catch (err) {
+					if (getDbErrorCode(err) !== "23503") {
+						throw err;
+					}
+					req.flash("error", i18next.t("flash.statuses.delete.error"));
+				}
 				reply.redirect(app.reverse("statuses"));
 			},
 		);

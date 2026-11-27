@@ -113,7 +113,7 @@ describe("POST /users", () => {
 
 		expect(pageRes.statusCode).toBe(200);
 		expect(pageRes.body).toContain("alert-success");
-		expect(pageRes.body).toContain("User registered successfully");
+		expect(pageRes.body).toContain("Пользователь успешно зарегистрирован");
 	});
 
 	it("rejects an invalid email", async () => {
@@ -123,7 +123,7 @@ describe("POST /users", () => {
 		});
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("Invalid email");
+		expect(res.body).toContain("Некорректный email");
 
 		const user = await db.query.users.findFirst();
 		expect(user).toBeUndefined();
@@ -136,7 +136,7 @@ describe("POST /users", () => {
 		});
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("Password is required");
+		expect(res.body).toContain("Введите пароль");
 
 		const user = await db.query.users.findFirst();
 		expect(user).toBeUndefined();
@@ -149,7 +149,7 @@ describe("POST /users", () => {
 		});
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("Email is required");
+		expect(res.body).toContain("Введите email");
 	});
 
 	it("rejects a duplicate email", async () => {
@@ -166,7 +166,7 @@ describe("POST /users", () => {
 		});
 
 		expect(res.statusCode).toBe(422);
-		expect(res.body).toContain("This email is already taken");
+		expect(res.body).toContain("Этот email уже занят");
 
 		const allUsers = await db.query.users.findMany();
 		expect(allUsers).toHaveLength(1);

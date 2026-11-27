@@ -114,7 +114,7 @@ describe("DELETE /session", () => {
 		});
 		expect(pageRes.statusCode).toBe(200);
 		expect(pageRes.body).toContain("alert-success");
-		expect(pageRes.body).toContain("You are logged out");
+		expect(pageRes.body).toContain("Вы разлогинены");
 
 		const editRes = await app.inject({
 			method: "GET",
@@ -165,7 +165,7 @@ describe("DELETE /session", () => {
 		});
 		expect(pageRes.statusCode).toBe(200);
 		expect(pageRes.body).toContain("alert-danger");
-		expect(pageRes.body).toContain("Access denied! Please login");
+		expect(pageRes.body).toContain("Доступ запрещён! Пожалуйста, авторизируйтесь.");
 	});
 });
 
@@ -186,7 +186,7 @@ describe("logout button", () => {
 		expect(res.body).toContain('action="/session"');
 		expect(res.body).toContain('name="_method"');
 		expect(res.body).toContain('value="DELETE"');
-		expect(res.body).toContain("Logout");
+		expect(res.body).toContain("Выход");
 	});
 
 	it("is hidden from an anonymous user", async () => {

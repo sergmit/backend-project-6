@@ -2,7 +2,7 @@
 
 import { eq } from "drizzle-orm";
 import { db } from "../db/index.js";
-import { labels } from "../db/schema.js";
+import { labels, taskLabels } from "../db/schema.js";
 
 export const findLabels = () =>
 	db.query.labels.findMany({
@@ -24,6 +24,14 @@ export const updateLabel = async (id, { name }) => {
 		.where(eq(labels.id, id))
 		.returning();
 	return label;
+};
+
+export const isLabelLinked = async (id) => {
+	const link = await db.query.taskLabels.findFirst({
+		where: eq(taskLabels.labelId, id),
+		columns: { taskId: true },
+	});
+	return Boolean(link);
 };
 
 export const deleteLabel = async (id) => {

@@ -2,7 +2,7 @@
 
 export default {
 	translation: {
-		appName: "Fastify Шаблон",
+		appName: "Менеджер задач",
 		flash: {
 			session: {
 				create: {
@@ -23,6 +23,7 @@ export default {
 				},
 				delete: {
 					success: "Пользователь успешно удалён",
+					error: "Не удалось удалить пользователя: он используется в задачах",
 				},
 			},
 			statuses: {
@@ -36,6 +37,7 @@ export default {
 				},
 				delete: {
 					success: "Статус удалён",
+					error: "Не удалось удалить статус: он используется в задачах",
 				},
 			},
 			labels: {
@@ -49,6 +51,7 @@ export default {
 				},
 				delete: {
 					success: "Метка удалена",
+					error: "Не удалось удалить метку: она используется в задачах",
 				},
 			},
 			tasks: {
@@ -160,6 +163,11 @@ export default {
 				status: "Статус",
 				labels: "Метки",
 				labelsHint: "Нажимайте на метки, чтобы выбрать несколько",
+				selectStatus: "Выберите статус",
+				noExecutor: "Без исполнителя",
+				cancel: "Отмена",
+				noDescription: "Описание отсутствует",
+				by: "от",
 				creator: "Создатель",
 				executor: "Исполнитель",
 				createdAt: "Дата создания",
