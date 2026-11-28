@@ -31,7 +31,7 @@ make docker-up  # Postgres + приложение + nginx: http://localhost:8080
 make test       # тесты (нужен поднятый Postgres)
 ```
 
-`DATABASE_HOST` в `.env.example` равен `db` — это адрес Postgres в docker compose и в проверке Хекслета. Если запускаете `npm start` напрямую на хосте, переопределите его в `.env` на `localhost` (для `npm test` это делается автоматически).
+Подключение к Postgres задаётся строкой `DATABASE_URL` — если она задана (в том числе в проверке Хекслета), она имеет приоритет. Иначе используются отдельные переменные `DATABASE_*` из `.env.example`: `DATABASE_HOST` равен `db` (адрес Postgres в docker compose). Если запускаете `npm start` напрямую на хосте, переопределите его в `.env` на `localhost` (для `npm test` это делается автоматически).
 
 Инструменты разработки задаёт `mise.toml`: `mise install` ставит Node 22 и утилиты проверок. Git-хук ставится отдельно командой `make hooks` — он запускает только тесты перед push.
 

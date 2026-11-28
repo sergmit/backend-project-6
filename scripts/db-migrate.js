@@ -4,12 +4,14 @@ import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
+import { getConnectionString } from '../server/db/connection.js';
 import { db } from '../server/db/index.js';
 
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
-const host = process.env.DATABASE_HOST ?? 'db';
-const port = Number(process.env.DATABASE_PORT ?? 5432);
+const connection = new URL(getConnectionString());
+const host = connection.hostname;
+const port = Number(connection.port || 5432);
 
 const reachable = await new Promise((resolve) => {
   const socket = net.connect({ host, port });
