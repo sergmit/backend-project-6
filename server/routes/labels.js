@@ -36,6 +36,7 @@ export default (app) => {
       const { value, errors } = await validate(labelSchema, entity);
 
       if (errors || !value) {
+        req.flash('error', i18next.t('flash.labels.create.error'));
         reply.code(422);
         await reply.render('labels/new', { entity, errors: errors ?? {} });
         return;

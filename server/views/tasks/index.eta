@@ -48,39 +48,47 @@
         <%= it.t('views.tasks.index.empty') %>
       </div>
     <% } else { %>
-      <div class="row">
-        <% it.tasks.forEach((task) => { %>
-          <div class="col-md-6 mb-3">
-            <div class="card">
-              <div class="card-body">
-                <h5 class="card-title">
-                  <a href="<%= it.route('showTask', { id: task.id }) %>" class="text-decoration-none"><%= task.name %></a>
-                </h5>
-                <p class="card-text"><%= task.description || it.t('views.tasks.noDescription') %></p>
-                <% if (task.taskLabels.length > 0) { %>
-                  <div class="mb-2">
-                    <% task.taskLabels.forEach(({ label }) => { %>
-                      <span class="badge bg-secondary"><%= label.name %></span>
-                    <% }); %>
-                  </div>
-                <% } %>
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="badge bg-secondary"><%= task.status.name %></span>
-                  <small class="text-muted"><%= it.t('views.tasks.by') %> <%= task.creator.firstName %> <%= task.creator.lastName %></small>
-                </div>
-                <% if (it.isAuthenticated() && it.currentUser?.id === task.creatorId) { %>
-                  <div class="mt-2">
-                    <a href="<%= it.route('editTask', { id: task.id }) %>" class="btn btn-outline-primary btn-sm"><%= it.t('views.tasks.index.edit') %></a>
-                    <form action="<%= it.route('deleteTask', { id: task.id }) %>" method="post" style="display: inline;" onsubmit="return confirm('<%= it.t('views.tasks.index.confirmDelete') %>');">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col"><%= it.t('views.tasks.id') %></th>
+              <th scope="col"><%= it.t('views.tasks.name') %></th>
+              <th scope="col"><%= it.t('views.tasks.status') %></th>
+              <th scope="col"><%= it.t('views.tasks.creator') %></th>
+              <th scope="col"><%= it.t('views.tasks.index.actions') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% it.tasks.forEach((task) => { %>
+              <tr>
+                <td><%= task.id %></td>
+                <td>
+                  <a href="<%= it.route('showTask', { id: task.id }) %>"><%= task.name %></a>
+                  <% if (task.description) { %>
+                    <div class="text-muted small"><%= task.description %></div>
+                  <% } %>
+                  <% task.taskLabels.forEach(({ label }) => { %>
+                    <span class="badge bg-secondary"><%= label.name %></span>
+                  <% }) %>
+                </td>
+                <td><%= task.status.name %></td>
+                <td><%= task.creator.firstName %> <%= task.creator.lastName %></td>
+                <td>
+                  <% if (it.isAuthenticated() && it.currentUser?.id === task.creatorId) { %>
+                    <a class="btn btn-sm btn-outline-secondary" href="<%= it.route('editTask', { id: task.id }) %>"><%= it.t('views.tasks.index.edit') %></a>
+                  <% } %>
+                  <% if (it.isAuthenticated()) { %>
+                    <form action="<%= it.route('deleteTask', { id: task.id }) %>" method="post" class="d-inline">
                       <input type="hidden" name="_method" value="DELETE">
-                      <button type="submit" class="btn btn-outline-danger btn-sm"><%= it.t('views.tasks.index.delete') %></button>
+                      <button type="submit" class="btn btn-sm btn-danger"><%= it.t('views.tasks.index.delete') %></button>
                     </form>
-                  </div>
-                <% } %>
-              </div>
-            </div>
-          </div>
-        <% }); %>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
       </div>
     <% } %>
   </div>

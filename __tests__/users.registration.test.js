@@ -71,7 +71,7 @@ describe('GET /users/new', () => {
 });
 
 describe('POST /users', () => {
-  it('registers a new user and redirects to the login page', async () => {
+  it('registers a new user and redirects to the root page', async () => {
     const res = await postForm('/users', {
       email: 'john@example.com',
       password: 'secret123',
@@ -80,7 +80,7 @@ describe('POST /users', () => {
     });
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe('/sessions/new');
+    expect(res.headers.location).toBe('/');
 
     const user = await db.query.users.findFirst({
       where: eq(users.email, 'john@example.com'),
@@ -100,7 +100,7 @@ describe('POST /users', () => {
 
     const pageRes = await app.inject({
       method: 'GET',
-      url: '/sessions/new',
+      url: '/',
       headers: { cookie },
     });
 

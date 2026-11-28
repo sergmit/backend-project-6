@@ -38,6 +38,7 @@ export default (app) => {
         const { value, errors } = await validate(taskStatusSchema, entity);
 
         if (errors || !value) {
+          req.flash('error', i18next.t('flash.statuses.create.error'));
           reply.code(422);
           await reply.render('statuses/new', { entity, errors: errors ?? {} });
           return;

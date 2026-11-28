@@ -26,7 +26,8 @@
                 <td><%= user.lastName ?? '' %></td>
                 <% if (it.isAuthenticated()) { %>
                   <td>
-                    <form action="<%= it.route('deleteUser', { id: user.id }) %>" method="post">
+                    <a class="btn btn-sm btn-outline-secondary" href="<%= it.route('editUser', { id: user.id }) %>"><%= it.t('views.users.index.edit') %></a>
+                    <form action="<%= it.route('deleteUser', { id: user.id }) %>" method="post" class="d-inline">
                       <input type="hidden" name="_method" value="DELETE">
                       <button type="submit" class="btn btn-sm btn-danger"><%= it.t('views.users.index.delete') %></button>
                     </form>

@@ -61,6 +61,7 @@ export default (app) => {
     const { value, errors } = await validate(taskSchema, formData);
 
     if (errors || !value) {
+      req.flash('error', i18next.t('flash.tasks.create.error'));
       reply.code(422);
       await renderForm(reply, 'tasks/new', formData, errors ?? {});
       return;
@@ -144,7 +145,7 @@ export default (app) => {
     }
 
     if (req.user?.id !== task.creatorId) {
-      req.flash('error', i18next.t('flash.authError'));
+      req.flash('error', i18next.t('flash.tasks.delete.error'));
       reply.redirect(app.reverse('tasks'));
       return;
     }

@@ -51,6 +51,7 @@ export default (app) => {
       }
 
       if (formErrors || !value) {
+        req.flash('error', i18next.t('flash.users.create.error'));
         reply.code(422);
         await reply.render('users/new', { entity, errors: formErrors ?? {} });
         return;
@@ -60,6 +61,7 @@ export default (app) => {
         await createUser(value);
       } catch (err) {
         if (getDbErrorCode(err) === '23505') {
+          req.flash('error', i18next.t('flash.users.create.error'));
           reply.code(422);
           await reply.render('users/new', {
             entity,
@@ -73,7 +75,7 @@ export default (app) => {
       }
 
       req.flash('success', i18next.t('flash.users.create.success'));
-      reply.redirect(app.reverse('newSession'));
+      reply.redirect(app.reverse('root'));
     })
     .get('/users', { name: 'users' }, async (_req, reply) => {
       const users = await findUsers();
@@ -93,7 +95,6 @@ export default (app) => {
 
         try {
           await deleteUser(id);
-          req.flash('success', i18next.t('flash.users.delete.success'));
         } catch (err) {
           if (getDbErrorCode(err) !== '23503') {
             throw err;
@@ -105,10 +106,9 @@ export default (app) => {
 
         if (req.user?.id === id) {
           await req.logout();
-          reply.redirect(app.reverse('root'));
-          return;
         }
 
+        req.flash('success', i18next.t('flash.users.delete.success'));
         reply.redirect(app.reverse('users'));
       },
     )
@@ -122,8 +122,8 @@ export default (app) => {
       }
 
       if (req.user?.id !== user.id) {
-        req.flash('error', i18next.t('flash.authError'));
-        reply.redirect(app.reverse('root'));
+        req.flash('error', i18next.t('flash.users.access.error'));
+        reply.redirect(app.reverse('users'));
         return;
       }
 
@@ -142,8 +142,8 @@ export default (app) => {
         }
 
         if (req.user?.id !== user.id) {
-          req.flash('error', i18next.t('flash.authError'));
-          reply.redirect(app.reverse('root'));
+          req.flash('error', i18next.t('flash.users.access.error'));
+          reply.redirect(app.reverse('users'));
           return;
         }
 
@@ -163,8 +163,8 @@ export default (app) => {
         }
 
         if (req.user?.id !== user.id) {
-          req.flash('error', i18next.t('flash.authError'));
-          reply.redirect(app.reverse('root'));
+          req.flash('error', i18next.t('flash.users.access.error'));
+          reply.redirect(app.reverse('users'));
           return;
         }
 
@@ -207,7 +207,7 @@ export default (app) => {
         }
 
         req.flash('success', i18next.t('flash.users.update.success'));
-        reply.redirect(app.reverse('showUser', { id }));
+        reply.redirect(app.reverse('users'));
       },
     );
 };

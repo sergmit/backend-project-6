@@ -222,7 +222,7 @@ describe('DELETE /users/:id', () => {
     });
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe('/');
+    expect(res.headers.location).toBe('/users');
 
     const deleted = await db.query.users.findFirst({
       where: eq(users.id, user?.id ?? 0),

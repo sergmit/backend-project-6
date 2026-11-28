@@ -54,9 +54,9 @@ const buildMatcher = (url) => {
   };
 };
 
-const runHook = (hook, request, reply) =>
+const runHook = (fastify, hook, request, reply) =>
   new Promise((resolve, reject) => {
-    const result = hook(request, reply, (error) => {
+    const result = hook.call(fastify, request, reply, (error) => {
       if (error) {
         reject(error);
       } else {
@@ -101,13 +101,13 @@ const methodOverride = async (fastify) => {
     request.raw.method = method;
 
     for (const hook of found.route.hooks) {
-      await runHook(hook, request, reply);
+      await runHook(fastify, hook, request, reply);
       if (reply.sent) {
         return;
       }
     }
 
-    await found.route.handler(request, reply);
+    await found.route.handler.call(fastify, request, reply);
   };
 
   fastify.addHook('onRoute', (routeOptions) => {

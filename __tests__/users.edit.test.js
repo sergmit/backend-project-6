@@ -125,7 +125,7 @@ describe('GET /users/:id/edit', () => {
     expect(res.body).toContain('value="john@example.com"');
     expect(res.body).toContain('value="John"');
     expect(res.body).toContain('value="Doe"');
-    expect(res.body).not.toContain('name="data[password]"');
+    expect(res.body).toContain('name="data[password]"');
   });
 
   it('forbids editing another user', async () => {
@@ -147,7 +147,7 @@ describe('GET /users/:id/edit', () => {
     });
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe('/');
+    expect(res.headers.location).toBe('/users');
   });
 });
 
@@ -197,7 +197,7 @@ describe('PATCH /users/:id', () => {
     );
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe(`/users/${user?.id}`);
+    expect(res.headers.location).toBe('/users');
 
     const updated = await db.query.users.findFirst({
       where: eq(users.id, user?.id ?? 0),
@@ -231,7 +231,7 @@ describe('PATCH /users/:id', () => {
     });
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe(`/users/${user?.id}`);
+    expect(res.headers.location).toBe('/users');
 
     const updated = await db.query.users.findFirst({
       where: eq(users.id, user?.id ?? 0),
@@ -256,13 +256,13 @@ describe('PATCH /users/:id', () => {
     );
     const pageRes = await app.inject({
       method: 'GET',
-      url: `/users/${user?.id}`,
+      url: '/users',
       headers: { cookie: mergeCookies(cookie, ...cookiesFrom(updateRes)) },
     });
 
     expect(pageRes.statusCode).toBe(200);
     expect(pageRes.body).toContain('alert-success');
-    expect(pageRes.body).toContain('Пользователь успешно обновлён');
+    expect(pageRes.body).toContain('Пользователь успешно изменён');
   });
 
   it('rejects an invalid email and keeps the submitted values', async () => {
@@ -328,7 +328,7 @@ describe('PATCH /users/:id', () => {
     );
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe(`/users/${user?.id}`);
+    expect(res.headers.location).toBe('/users');
   });
 
   it('forbids updating another user', async () => {
@@ -346,7 +346,7 @@ describe('PATCH /users/:id', () => {
     const res = await patchForm(`/users/${other.id}`, { email: 'hacked@example.com' }, cookie);
 
     expect(res.statusCode).toBe(302);
-    expect(res.headers.location).toBe('/');
+    expect(res.headers.location).toBe('/users');
 
     const unchanged = await db.query.users.findFirst({
       where: eq(users.id, other.id),

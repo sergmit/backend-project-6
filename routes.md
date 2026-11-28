@@ -10,12 +10,12 @@
 |-------|------|-----|----------|------|
 | GET | `/` | `root` | Главная страница, рендер `welcome/index` | `server/routes/welcome.js:4` |
 | GET | `/users/new` | `newUser` | Форма регистрации `users/new` | `server/routes/users.js:39` |
-| POST | `/users` | `createUser` | Валидация и создание пользователя → `/sessions/new` | `server/routes/users.js:42` |
+| POST | `/users` | `createUser` | Валидация и создание пользователя → `/` | `server/routes/users.js:42` |
 | GET | `/users` | `users` | Публичный список пользователей `users/index` | `server/routes/users.js:81` |
-| DELETE | `/users/:id` | `deleteUser` | Удаление пользователя (только для авторизованных) → `/users` | `server/routes/users.js:86` |
+| DELETE | `/users/:id` | `deleteUser` | Удаление пользователя (только для авторизованных), при self-delete также logout → `/users` | `server/routes/users.js:86` |
 | GET | `/users/:id` | `showUser` | Профиль пользователя `users/show` (только свой) | `server/routes/users.js:110` |
 | GET | `/users/:id/edit` | `editUser` | Форма редактирования `users/edit` (только свой) | `server/routes/users.js:131` |
-| PATCH | `/users/:id` | `updateUser` | Обновление профиля (только свой) → `/users/:id` | `server/routes/users.js:152` |
+| PATCH | `/users/:id` | `updateUser` | Обновление профиля (только свой) → `/users` | `server/routes/users.js:152` |
 | GET | `/sessions/new` | `newSession` | Форма входа `session/new` | `server/routes/session.js:7` |
 | GET | `/session/new` | — | Alias формы входа (совместимость с Hexlet) | `server/routes/session.js:10` |
 | POST | `/sessions` | `createSession` | Аутентификация (passport form) → `/` | `server/routes/session.js:13` |
