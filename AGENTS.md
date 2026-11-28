@@ -6,7 +6,7 @@ Hexlet learning project (task manager): Fastify 5 + Drizzle ORM (PostgreSQL) + E
 
 ## Commands
 
-- `make setup` — first-time setup: `.env.example` → `.env`, `npm ci`, apply migrations (migrations are skipped with exit 0 if Postgres is down)
+- `make setup` — first-time setup: `.env.example` → `.env`, `npm ci`, build Vite assets, apply migrations; fails if Postgres is unreachable
 - `make docker-up` — full dev stack: Postgres + node (watch mode) + nginx at http://localhost:8080; also `docker-down` / `docker-logs` / `docker-clean` (`-v` wipes DB volumes)
 - `npm run lint` / `make lint` — oxlint + oxfmt (`npm run lint`), plus rumdl, typos, jactionlint, hadolint and `npx knip` in `make lint`. Manual diagnostics only — **not** part of CI. External tools come from `mise.toml` (`mise install`). The codebase is currently oxfmt-formatted and oxlint-clean
 - `npm run lint:fix` — `oxfmt && oxlint --fix`; would reformat the whole repo — don't run wholesale unless asked
@@ -34,7 +34,7 @@ There are no `start-backend` / `start-frontend` Makefile targets — use `make d
 
 ## Environment
 
-- `.env` (copy of `.env.example`): `SESSION_KEY` (long hex, cookie encryption) + `DATABASE_HOST/PORT/NAME/USER/PASSWORD`; defaults point at local Postgres `postgres/postgres@localhost:5432/app_development`
+- `.env` (copy of `.env.example`): `SESSION_KEY` (long hex, cookie encryption) + `DATABASE_HOST/PORT/NAME/USER/PASSWORD`; `DATABASE_HOST=db` targets the compose/Hexlet Postgres service, override with `localhost` for host runs (Jest sets it itself via `__tests__/helpers/env.js`)
 - `.env`: `SENTRY_DSN` (project DSN from https://sergey-9x.sentry.io) enables error reporting to Sentry; `SENTRY_ENVIRONMENT` sets the event environment (defaults to `NODE_ENV`); empty DSN disables it
 - `.npmrc` sets `legacy-peer-deps=true` (keep it, `npm ci` depends on it) and `node-options=--no-warnings --experimental-vm-modules` for Jest ESM
 - `mise.toml` pins Node 22 (same as `.node-version` and Dockerfile) and lists hk/pkl/rumdl/typos/jactionlint/shellcheck/hadolint

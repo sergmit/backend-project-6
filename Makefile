@@ -1,7 +1,7 @@
 .PHONY: setup prepare install db-migrate db-generate build run hooks knip lint lint-fix test \
 	docker-up docker-up-detached docker-down docker-logs docker-clean
 
-setup: prepare install db-migrate
+setup: prepare install build db-migrate
 
 prepare:
 	cp -n .env.example .env || true

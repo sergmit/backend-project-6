@@ -26,8 +26,8 @@ const reachable = await new Promise((resolve) => {
 });
 
 if (!reachable) {
-  console.warn(`Postgres at ${host}:${port} is not reachable, skipping migrations`);
-  process.exit(0);
+  console.error(`Postgres at ${host}:${port} is not reachable, cannot apply migrations`);
+  process.exit(1);
 }
 
 try {

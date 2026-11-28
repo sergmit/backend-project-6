@@ -26,10 +26,12 @@ cd backend-project-6
 ## Использование
 
 ```bash
-make setup      # .env, зависимости, миграции
+make setup      # .env, зависимости, сборка ассетов, миграции
 make docker-up  # Postgres + приложение + nginx: http://localhost:8080
 make test       # тесты (нужен поднятый Postgres)
 ```
+
+`DATABASE_HOST` в `.env.example` равен `db` — это адрес Postgres в docker compose и в проверке Хекслета. Если запускаете `npm start` напрямую на хосте, переопределите его в `.env` на `localhost` (для `npm test` это делается автоматически).
 
 Инструменты разработки задаёт `mise.toml`: `mise install` ставит Node 22 и утилиты проверок. Git-хук ставится отдельно командой `make hooks` — он запускает только тесты перед push.
 
