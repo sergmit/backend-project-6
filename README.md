@@ -25,7 +25,19 @@ cd backend-project-6
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+make setup      # .env, зависимости, миграции
+make docker-up  # Postgres + приложение + nginx: http://localhost:8080
+make test       # тесты (нужен поднятый Postgres)
+```
+
+Инструменты разработки задаёт `mise.toml`: `mise install` ставит Node 22 и утилиты проверок. Git-хук ставится отдельно командой `make hooks` — он запускает только тесты перед push.
+
+## CI
+
+- `.github/workflows/nodejs.yml` — сборка и тесты с сервисом Postgres, затем сборка Docker-образа без публикации.
+- `npm run lint` / `make lint` — ручные проверки (oxlint, oxfmt, а в `make lint` также rumdl, typos, jactionlint, hadolint и knip); в CI линтер не запускается. Для внешних утилит нужен `mise install`.
+- `.github/workflows/hexlet-check.yml` — автоматические тесты Хекслета, этот файл нельзя удалять или редактировать.
 
 ## Мониторинг ошибок (Sentry)
 

@@ -1,6 +1,6 @@
 // @ts-check
 
-import * as Sentry from "@sentry/node";
+import * as Sentry from '@sentry/node';
 
 /**
  * Включает отправку ошибок в Sentry.
@@ -15,18 +15,18 @@ import * as Sentry from "@sentry/node";
  * @returns {boolean} true, если отправка ошибок включена
  */
 export const setupErrorTracking = () => {
-	const dsn = process.env.SENTRY_DSN;
+  const dsn = process.env.SENTRY_DSN;
 
-	if (!dsn || process.env.NODE_ENV === "test") {
-		return false;
-	}
+  if (!dsn || process.env.NODE_ENV === 'test') {
+    return false;
+  }
 
-	Sentry.init({
-		dsn,
-		environment: process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV,
-		// Отправляем только ошибки, performance-трейсы не нужны
-		tracesSampleRate: 0,
-	});
+  Sentry.init({
+    dsn,
+    environment: process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV,
+    // Отправляем только ошибки, performance-трейсы не нужны
+    tracesSampleRate: 0,
+  });
 
-	return true;
+  return true;
 };

@@ -11,8 +11,8 @@
  * @returns {string | undefined}
  */
 export const getDbErrorCode = (err) => {
-	/** @type {DbErrorShape | null} */
-	const error = err && typeof err === "object" ? /** @type {DbErrorShape} */ (err) : null;
-	const code = error?.code ?? error?.cause?.code;
-	return typeof code === "string" ? code : undefined;
+  /** @type {DbErrorShape | null} */
+  const error = err && typeof err === 'object' ? /** @type {DbErrorShape} */ (err) : null;
+  const code = error?.code ?? error?.cause?.code;
+  return typeof code === 'string' ? code : undefined;
 };

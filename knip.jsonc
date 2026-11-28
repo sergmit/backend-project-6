@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "entry": [
+    // Запускается из make db-migrate и entrypoint.sh
+    "scripts/db-migrate.js",
+  ],
+  "ignoreDependencies": [
+    // fastify start ... -P подключает pretty-логи по имени пакета
+    "pino-pretty",
+    // .env загружается через process.loadEnvFile()
+    "dotenv",
+  ],
+}

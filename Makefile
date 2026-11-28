@@ -1,4 +1,4 @@
-.PHONY: setup prepare install db-migrate db-generate build run lint lint-fix test \
+.PHONY: setup prepare install db-migrate db-generate build run hooks knip lint lint-fix test \
 	docker-up docker-up-detached docker-down docker-logs docker-clean
 
 setup: prepare install db-migrate
@@ -21,8 +21,21 @@ build:
 run: build docker-up-detached
 	npm start
 
+# mise пока раскатан не везде: хуки ставятся отдельной целью для тех, у кого он есть.
+hooks:
+	mise exec -- hk install --mise
+
+# Только отчёт, без --fix: находки решает человек.
+knip:
+	npx knip
+
 lint:
 	npm run lint
+	rumdl check .
+	typos
+	jactionlint
+	hadolint Dockerfile
+	$(MAKE) --no-print-directory knip
 
 lint-fix:
 	npm run lint:fix

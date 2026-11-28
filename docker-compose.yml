@@ -17,6 +17,8 @@ services:
 
   node:
     build: .
+    # В образе production CMD, в dev-стеке нужен watch и ожидание Postgres
+    command: sh docker/node/entrypoint.sh
     environment:
       NODE_ENV: development
       SESSION_KEY: ${SESSION_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
