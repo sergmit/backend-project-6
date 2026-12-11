@@ -42,7 +42,23 @@ export default (app) => {
         return;
       }
 
-      await createLabel(value);
+      try {
+        await createLabel(value);
+      } catch (err) {
+        if (getDbErrorCode(err) !== '23505') {
+          throw err;
+        }
+        req.flash('error', i18next.t('flash.labels.create.error'));
+        reply.code(422);
+        await reply.render('labels/new', {
+          entity,
+          errors: {
+            name: [{ message: i18next.t('validation.labelNameTaken') }],
+          },
+        });
+        return;
+      }
+
       req.flash('success', i18next.t('flash.labels.create.success'));
       reply.redirect(app.reverse('labels'));
     })
@@ -85,7 +101,22 @@ export default (app) => {
           return;
         }
 
-        await updateLabel(id, value);
+        try {
+          await updateLabel(id, value);
+        } catch (err) {
+          if (getDbErrorCode(err) !== '23505') {
+            throw err;
+          }
+          reply.code(422);
+          await reply.render('labels/edit', {
+            entity: { ...label, ...entity },
+            errors: {
+              name: [{ message: i18next.t('validation.labelNameTaken') }],
+            },
+          });
+          return;
+        }
+
         req.flash('success', i18next.t('flash.labels.update.success'));
         reply.redirect(app.reverse('labels'));
       },

@@ -220,6 +220,8 @@ export default {
     },
     validation: {
       emailTaken: 'Этот email уже занят',
+      statusNameTaken: 'Статус с таким наименованием уже существует',
+      labelNameTaken: 'Метка с таким наименованием уже существует',
     },
   },
 };

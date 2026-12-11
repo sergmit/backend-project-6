@@ -21,7 +21,7 @@ export const users = pgTable("users", {
 
 export const taskStatuses = pgTable("task_statuses", {
 	id: serial("id").primaryKey(),
-	name: varchar("name", { length: 255 }).notNull(),
+	name: varchar("name", { length: 255 }).notNull().unique(),
 	createdAt: timestamp("createdAt", { withTimezone: true })
 		.notNull()
 		.defaultNow(),
@@ -29,7 +29,7 @@ export const taskStatuses = pgTable("task_statuses", {
 
 export const labels = pgTable("labels", {
 	id: serial("id").primaryKey(),
-	name: varchar("name", { length: 255 }).notNull(),
+	name: varchar("name", { length: 255 }).notNull().unique(),
 	createdAt: timestamp("createdAt", { withTimezone: true })
 		.notNull()
 		.defaultNow(),

@@ -218,32 +218,4 @@ describe('Tasks', () => {
     const task = await findTaskById(createdTask[0].id);
     expect(task).toBeUndefined();
   });
-
-  it('should not create task without required fields', async () => {
-    const user = await db
-      .insert(users)
-      .values({
-        email: 'test@example.com',
-        passwordDigest: 'password123',
-        firstName: 'Test',
-        lastName: 'User',
-      })
-      .returning();
-
-    const status = await db
-      .insert(taskStatuses)
-      .values({
-        name: 'Draft',
-      })
-      .returning();
-
-    const taskData = {
-      name: '', // Empty name - should fail validation
-      description: 'Description',
-      statusId: status[0].id,
-      creatorId: user[0].id,
-    };
-
-    await expect(createTask(taskData)).rejects.toThrow('Name is required');
-  });
 });

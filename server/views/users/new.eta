@@ -1,17 +1,10 @@
-<div class="row justify-content-center">
-    <div class="col-md-4">
-        <div class="card">
-          <div class="card-body p-5 bg-light">
-            <h1 class="mb-4"><%= it.t('views.users.new.signUp') %></h1>
-            <form action="<%= it.route('createUser') %>" method="post">
-              <%~ include('../mixins/input', { propertyName: 'email', type: 'text', label: it.t('views.users.email'), entity: it.entity, errors: it.errors }) %>
-              <%~ include('../mixins/input', { propertyName: 'password', type: 'password', label: it.t('views.users.password'), entity: it.entity, errors: it.errors }) %>
-              <%~ include('../mixins/input', { propertyName: 'firstName', type: 'text', label: it.t('views.users.firstName'), entity: it.entity, errors: it.errors }) %>
-              <%~ include('../mixins/input', { propertyName: 'lastName', type: 'text', label: it.t('views.users.lastName'), entity: it.entity, errors: it.errors }) %>
-              <button type="submit" class="btn btn-primary"><%= it.t('views.users.new.submit') %></button>
-            </form>
-          </div>
-        </div>
-    </div>
+<div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
+  <h1 class="mb-6 text-3xl font-bold"><%= it.t('views.users.new.signUp') %></h1>
+  <form action="<%= it.route('createUser') %>" method="post">
+    <%~ include('../mixins/input', { propertyName: 'email', type: 'text', label: it.t('views.users.email'), entity: it.entity, errors: it.errors }) %>
+    <%~ include('../mixins/input', { propertyName: 'password', type: 'password', label: it.t('views.users.password'), entity: it.entity, errors: it.errors }) %>
+    <%~ include('../mixins/input', { propertyName: 'firstName', type: 'text', label: it.t('views.users.firstName'), entity: it.entity, errors: it.errors }) %>
+    <%~ include('../mixins/input', { propertyName: 'lastName', type: 'text', label: it.t('views.users.lastName'), entity: it.entity, errors: it.errors }) %>
+    <input class="cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700" type="submit" value="<%= it.t('views.users.new.submit') %>">
+  </form>
 </div>
-

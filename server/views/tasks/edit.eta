@@ -1,93 +1,93 @@
-<div class="row">
-  <div class="col-md-8">
-    <h2><%= it.t('views.tasks.edit.title') %></h2>
-    
-    <form action="<%= it.route('updateTask', { id: it.entity.id }) %>" method="post">
-      <input type="hidden" name="_method" value="PATCH">
-      
-      <div class="mb-3">
-        <label for="name" class="form-label"><%= it.t('views.tasks.name') %></label>
-        <input 
-          type="text" 
-          class="form-control<% if (it.errors.name) { %> is-invalid<% } %>" 
-          id="name" 
-          name="data[name]" 
-          value="<%= it.entity.name || '' %>"
-        >
-        <% if (it.errors.name) { %>
-          <div class="invalid-feedback"><%= it.errors.name[0].message %></div>
-        <% } %>
-      </div>
-      
-      <div class="mb-3">
-        <label for="description" class="form-label"><%= it.t('views.tasks.description') %></label>
-        <textarea 
-          class="form-control<% if (it.errors.description) { %> is-invalid<% } %>" 
-          id="description" 
-          name="data[description]" 
-          rows="3"
-        ><%= it.entity.description || '' %></textarea>
-        <% if (it.errors.description) { %>
-          <div class="invalid-feedback"><%= it.errors.description[0].message %></div>
-        <% } %>
-      </div>
-      
-      <div class="mb-3">
-        <label for="statusId" class="form-label"><%= it.t('views.tasks.status') %></label>
-        <select 
-          class="form-select<% if (it.errors.statusId) { %> is-invalid<% } %>" 
-          id="statusId" 
-          name="data[statusId]"
-        >
-          <option value=""><%= it.t('views.tasks.selectStatus') %></option>
-          <% it.taskStatuses.forEach((status) => { %>
-            <option value="<%= status.id %>" <% if (it.entity.statusId == status.id) { %> selected<% } %>><%= status.name %></option>
-          <% }); %>
-        </select>
-        <% if (it.errors.statusId) { %>
-          <div class="invalid-feedback"><%= it.errors.statusId[0].message %></div>
-        <% } %>
-      </div>
-      
-      <div class="mb-3">
-        <label for="labelIds" class="form-label"><%= it.t('views.tasks.labels') %></label>
-        <% const selectedLabelIds = (it.entity.labelIds || []).map(Number); %>
-        <select
-          multiple
-          size="5"
-          class="form-select<% if (it.errors.labelIds) { %> is-invalid<% } %>"
-          id="labelIds"
-          name="data[labelIds][]"
-        >
-          <% it.labels.forEach((label) => { %>
-            <option value="<%= label.id %>" <% if (selectedLabelIds.includes(label.id)) { %>selected<% } %>><%= label.name %></option>
-          <% }); %>
-        </select>
-        <small class="form-text text-muted"><%= it.t('views.tasks.labelsHint') %></small>
-        <% if (it.errors.labelIds) { %>
-          <div class="invalid-feedback"><%= it.errors.labelIds[0].message %></div>
-        <% } %>
-      </div>
+<div class="mx-auto max-w-2xl rounded bg-white p-8 shadow-sm">
+  <h1 class="mb-6 text-3xl font-bold"><%= it.t('views.tasks.edit.title') %></h1>
 
-      <div class="mb-3">
-        <label for="executorId" class="form-label"><%= it.t('views.tasks.executor') %></label>
-        <select 
-          class="form-select<% if (it.errors.executorId) { %> is-invalid<% } %>" 
-          id="executorId" 
-          name="data[executorId]"
-        >
-          <option value=""><%= it.t('views.tasks.noExecutor') %></option>
-          <% it.users.forEach((user) => { %>
-            <option value="<%= user.id %>" <% if (it.entity.executorId == user.id) { %> selected<% } %>><%= user.firstName %> <%= user.lastName %></option>
-          <% }); %>
-        </select>
-        <% if (it.errors.executorId) { %>
-          <div class="invalid-feedback"><%= it.errors.executorId[0].message %></div>
-        <% } %>
-      </div>
-      
-      <button type="submit" class="btn btn-primary"><%= it.t('views.tasks.edit.submit') %></button>
-      <a href="<%= it.route('tasks') %>" class="btn btn-secondary"><%= it.t('views.tasks.cancel') %></a>
-    </form>
-  </div>
+  <form action="<%= it.route('updateTask', { id: it.entity.id }) %>" method="post">
+    <input type="hidden" name="_method" value="PATCH">
+
+    <div class="mb-4">
+      <label for="name" class="mb-1 block font-medium"><%= it.t('views.tasks.name') %></label>
+      <input
+        type="text"
+        class="w-full rounded <%= it.errors.name ? 'border-red-500' : 'border-gray-300' %>"
+        id="name"
+        name="data[name]"
+        value="<%= it.entity.name || '' %>"
+      >
+      <% if (it.errors.name) { %>
+        <div class="mt-1 text-sm text-red-600"><%= it.errors.name[0].message %></div>
+      <% } %>
+    </div>
+
+    <div class="mb-4">
+      <label for="description" class="mb-1 block font-medium"><%= it.t('views.tasks.description') %></label>
+      <textarea
+        class="w-full rounded <%= it.errors.description ? 'border-red-500' : 'border-gray-300' %>"
+        id="description"
+        name="data[description]"
+        rows="3"
+      ><%= it.entity.description || '' %></textarea>
+      <% if (it.errors.description) { %>
+        <div class="mt-1 text-sm text-red-600"><%= it.errors.description[0].message %></div>
+      <% } %>
+    </div>
+
+    <div class="mb-4">
+      <label for="statusId" class="mb-1 block font-medium"><%= it.t('views.tasks.status') %></label>
+      <select
+        class="w-full rounded <%= it.errors.statusId ? 'border-red-500' : 'border-gray-300' %>"
+        id="statusId"
+        name="data[statusId]"
+      >
+        <option value=""><%= it.t('views.tasks.selectStatus') %></option>
+        <% it.taskStatuses.forEach((status) => { %>
+          <option value="<%= status.id %>" <% if (it.entity.statusId == status.id) { %> selected<% } %>><%= status.name %></option>
+        <% }); %>
+      </select>
+      <% if (it.errors.statusId) { %>
+        <div class="mt-1 text-sm text-red-600"><%= it.errors.statusId[0].message %></div>
+      <% } %>
+    </div>
+
+    <div class="mb-4">
+      <label for="labelIds" class="mb-1 block font-medium"><%= it.t('views.tasks.labels') %></label>
+      <% const selectedLabelIds = (it.entity.labelIds || []).map(Number); %>
+      <select
+        multiple
+        size="5"
+        class="w-full rounded <%= it.errors.labelIds ? 'border-red-500' : 'border-gray-300' %>"
+        id="labelIds"
+        name="data[labelIds][]"
+      >
+        <% it.labels.forEach((label) => { %>
+          <option value="<%= label.id %>" <% if (selectedLabelIds.includes(label.id)) { %>selected<% } %>><%= label.name %></option>
+        <% }); %>
+      </select>
+      <small class="mt-1 block text-sm text-gray-500"><%= it.t('views.tasks.labelsHint') %></small>
+      <% if (it.errors.labelIds) { %>
+        <div class="mt-1 text-sm text-red-600"><%= it.errors.labelIds[0].message %></div>
+      <% } %>
+    </div>
+
+    <div class="mb-4">
+      <label for="executorId" class="mb-1 block font-medium"><%= it.t('views.tasks.executor') %></label>
+      <select
+        class="w-full rounded <%= it.errors.executorId ? 'border-red-500' : 'border-gray-300' %>"
+        id="executorId"
+        name="data[executorId]"
+      >
+        <option value=""><%= it.t('views.tasks.noExecutor') %></option>
+        <% it.users.forEach((user) => { %>
+          <option value="<%= user.id %>" <% if (it.entity.executorId == user.id) { %> selected<% } %>><%= user.firstName %> <%= user.lastName %></option>
+        <% }); %>
+      </select>
+      <% if (it.errors.executorId) { %>
+        <div class="mt-1 text-sm text-red-600"><%= it.errors.executorId[0].message %></div>
+      <% } %>
+    </div>
+
+    <div class="flex gap-3">
+      <button type="submit" class="cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"><%= it.t('views.tasks.edit.submit') %></button>
+      <a href="<%= it.route('tasks') %>" class="inline-block rounded border border-gray-300 px-4 py-2 font-medium text-gray-700 hover:bg-gray-100"><%= it.t('views.tasks.cancel') %></a>
+    </div>
+  </form>
 </div>

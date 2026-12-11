@@ -1,20 +1,22 @@
 <%
-  const propertyName = it.propertyName
-  const propertyErrors = it._.get(it.errors, propertyName)
-  const classLine = `form-control${it._.isEmpty(propertyErrors) ? '' : ' is-invalid'}`
-  const label = it.label ?? propertyName
-  const type = it.type ?? 'text'
+  const propertyName = it.propertyName;
+  const propertyErrors = it._.get(it.errors, propertyName);
+  const hasError = !it._.isEmpty(propertyErrors);
+  const label = it.label ?? propertyName;
+  const type = it.type ?? 'text';
+  const inputId = `data_${propertyName}`;
+  const border = hasError ? 'border-red-500' : 'border-gray-300';
 %>
-<div class="mb-3<%= it._.isEmpty(propertyErrors) ? '' : ' has-danger' %>">
-  <label for="data_<%= propertyName %>"><%= label %></label>
+<div class="mb-4">
+  <label class="mb-1 block font-medium" for="<%= inputId %>"><%= label %></label>
   <input
-    id="data_<%= propertyName %>"
+    class="w-full rounded <%= border %>"
+    id="<%= inputId %>"
     name="data[<%= propertyName %>]"
     type="<%= type %>"
-    class="<%= classLine %>"
     value="<%= it._.get(it.entity, propertyName, '') %>"
   >
-  <% if (!it._.isEmpty(propertyErrors)) { %>
-    <div class="invalid-feedback"><%= propertyErrors.map(({ message }) => message).join('. ') %></div>
+  <% if (hasError) { %>
+  <div class="mt-1 text-sm text-red-600"><%= propertyErrors.map(({ message }) => message).join('. ') %></div>
   <% } %>
 </div>

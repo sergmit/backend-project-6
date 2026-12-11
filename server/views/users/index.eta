@@ -1,43 +1,41 @@
-<div class="card">
-  <div class="card-body p-5 bg-light">
-    <h1 class="mb-4"><%= it.t('views.users.index.title') %></h1>
-    <% if (it.users.length === 0) { %>
-      <p class="mb-0"><%= it.t('views.users.index.empty') %></p>
-    <% } else { %>
-      <div class="table-responsive">
-        <table class="table table-striped align-middle mb-0">
-          <thead>
-            <tr>
-              <th scope="col"><%= it.t('views.users.id') %></th>
-              <th scope="col"><%= it.t('views.users.email') %></th>
-              <th scope="col"><%= it.t('views.users.firstName') %></th>
-              <th scope="col"><%= it.t('views.users.lastName') %></th>
+<div class="rounded bg-white p-8 shadow-sm">
+  <h1 class="mb-6 text-3xl font-bold"><%= it.t('views.users.index.title') %></h1>
+  <% if (it.users.length === 0) { %>
+    <p class="text-gray-600"><%= it.t('views.users.index.empty') %></p>
+  <% } else { %>
+    <div class="overflow-x-auto">
+      <table class="w-full bg-white text-left">
+        <thead>
+          <tr class="border-b">
+            <th class="px-3 py-3"><%= it.t('views.users.id') %></th>
+            <th class="px-3 py-3"><%= it.t('views.users.email') %></th>
+            <th class="px-3 py-3"><%= it.t('views.users.firstName') %></th>
+            <th class="px-3 py-3"><%= it.t('views.users.lastName') %></th>
+            <% if (it.isAuthenticated()) { %>
+              <th class="px-3 py-3"><%= it.t('views.users.index.actions') %></th>
+            <% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% it.users.forEach((user) => { %>
+            <tr class="border-b odd:bg-gray-50">
+              <td class="px-3 py-2"><%= user.id %></td>
+              <td class="px-3 py-2"><%= user.email %></td>
+              <td class="px-3 py-2"><%= user.firstName ?? '' %></td>
+              <td class="px-3 py-2"><%= user.lastName ?? '' %></td>
               <% if (it.isAuthenticated()) { %>
-                <th scope="col"><%= it.t('views.users.index.actions') %></th>
+                <td class="px-3 py-2">
+                  <a class="inline-block rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-100" href="<%= it.route('editUser', { id: user.id }) %>"><%= it.t('views.users.index.edit') %></a>
+                  <form action="<%= it.route('deleteUser', { id: user.id }) %>" method="post" class="inline-block">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="cursor-pointer rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700"><%= it.t('views.users.index.delete') %></button>
+                  </form>
+                </td>
               <% } %>
             </tr>
-          </thead>
-          <tbody>
-            <% it.users.forEach((user) => { %>
-              <tr>
-                <td><%= user.id %></td>
-                <td><%= user.email %></td>
-                <td><%= user.firstName ?? '' %></td>
-                <td><%= user.lastName ?? '' %></td>
-                <% if (it.isAuthenticated()) { %>
-                  <td>
-                    <a class="btn btn-sm btn-outline-secondary" href="<%= it.route('editUser', { id: user.id }) %>"><%= it.t('views.users.index.edit') %></a>
-                    <form action="<%= it.route('deleteUser', { id: user.id }) %>" method="post" class="d-inline">
-                      <input type="hidden" name="_method" value="DELETE">
-                      <button type="submit" class="btn btn-sm btn-danger"><%= it.t('views.users.index.delete') %></button>
-                    </form>
-                  </td>
-                <% } %>
-              </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-    <% } %>
-  </div>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
 </div>

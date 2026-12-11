@@ -197,6 +197,23 @@ describe('POST /statuses', () => {
     expect(statuses).toHaveLength(0);
   });
 
+  it('rejects a duplicate name and keeps the form values', async () => {
+    const cookie = await registerAndLogin({
+      email: 'john@example.com',
+      password: 'secret123',
+    });
+    await createStatus({ name: 'Draft' });
+
+    const res = await postForm('/statuses', { name: 'Draft' }, cookie);
+
+    expect(res.statusCode).toBe(422);
+    expect(res.body).toContain('Статус с таким наименованием уже существует');
+    expect(res.body).toContain('value="Draft"');
+
+    const statuses = await db.query.taskStatuses.findMany();
+    expect(statuses).toHaveLength(1);
+  });
+
   it('shows a success flash message after redirect', async () => {
     const cookie = await registerAndLogin({
       email: 'john@example.com',
@@ -269,6 +286,25 @@ describe('PATCH /statuses/:id', () => {
       where: eq(taskStatuses.id, status.id),
     });
     expect(updated?.name).toBe('Published');
+  });
+
+  it('rejects renaming to an existing name', async () => {
+    const cookie = await registerAndLogin({
+      email: 'john@example.com',
+      password: 'secret123',
+    });
+    const draft = await createStatus({ name: 'Draft' });
+    await createStatus({ name: 'Published' });
+
+    const res = await patchForm(`/statuses/${draft.id}`, { name: 'Published' }, cookie);
+
+    expect(res.statusCode).toBe(422);
+    expect(res.body).toContain('Статус с таким наименованием уже существует');
+
+    const unchanged = await db.query.taskStatuses.findFirst({
+      where: eq(taskStatuses.id, draft.id),
+    });
+    expect(unchanged?.name).toBe('Draft');
   });
 
   it('rejects an empty name and keeps the submitted values', async () => {

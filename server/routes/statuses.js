@@ -44,7 +44,23 @@ export default (app) => {
           return;
         }
 
-        await createStatus(value);
+        try {
+          await createStatus(value);
+        } catch (err) {
+          if (getDbErrorCode(err) !== '23505') {
+            throw err;
+          }
+          req.flash('error', i18next.t('flash.statuses.create.error'));
+          reply.code(422);
+          await reply.render('statuses/new', {
+            entity,
+            errors: {
+              name: [{ message: i18next.t('validation.statusNameTaken') }],
+            },
+          });
+          return;
+        }
+
         req.flash('success', i18next.t('flash.statuses.create.success'));
         reply.redirect(app.reverse('statuses'));
       },
@@ -88,7 +104,22 @@ export default (app) => {
           return;
         }
 
-        await updateStatus(id, value);
+        try {
+          await updateStatus(id, value);
+        } catch (err) {
+          if (getDbErrorCode(err) !== '23505') {
+            throw err;
+          }
+          reply.code(422);
+          await reply.render('statuses/edit', {
+            entity: { ...status, ...entity },
+            errors: {
+              name: [{ message: i18next.t('validation.statusNameTaken') }],
+            },
+          });
+          return;
+        }
+
         req.flash('success', i18next.t('flash.statuses.update.success'));
         reply.redirect(app.reverse('statuses'));
       },

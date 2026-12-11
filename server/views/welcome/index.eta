@@ -1,5 +1,3 @@
-<div class="card">
-  <div class="card-body p-5 bg-light">
-    <div class="display-4"><%= it.t('views.welcome.index.hello') %></div>
-  </div>
+<div class="rounded-lg bg-white p-10 shadow">
+  <div class="text-4xl font-bold"><%= it.t('views.welcome.index.hello') %></div>
 </div>

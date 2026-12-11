@@ -15,6 +15,16 @@ const parseId = (raw) => {
 export default (app) => {
   const loadTask = async (id) => (id === null ? null : findTaskById(id));
 
+  /** @returns {boolean} true, если запрос отклонён (уже сделан redirect) */
+  const denyUnlessCreator = (req, reply, task, messageKey = 'flash.authError') => {
+    if (req.user?.id === task.creatorId) {
+      return false;
+    }
+    req.flash('error', i18next.t(messageKey));
+    reply.redirect(app.reverse('tasks'));
+    return true;
+  };
+
   const renderForm = async (reply, view, entity, errors) => {
     const [taskStatuses, users, labels] = await Promise.all([
       findStatuses(),
@@ -93,9 +103,7 @@ export default (app) => {
       return;
     }
 
-    if (req.user?.id !== task.creatorId) {
-      req.flash('error', i18next.t('flash.authError'));
-      reply.redirect(app.reverse('tasks'));
+    if (denyUnlessCreator(req, reply, task)) {
       return;
     }
 
@@ -115,9 +123,7 @@ export default (app) => {
       return;
     }
 
-    if (req.user?.id !== task.creatorId) {
-      req.flash('error', i18next.t('flash.authError'));
-      reply.redirect(app.reverse('tasks'));
+    if (denyUnlessCreator(req, reply, task)) {
       return;
     }
 
@@ -144,9 +150,7 @@ export default (app) => {
       return;
     }
 
-    if (req.user?.id !== task.creatorId) {
-      req.flash('error', i18next.t('flash.tasks.delete.error'));
-      reply.redirect(app.reverse('tasks'));
+    if (denyUnlessCreator(req, reply, task, 'flash.tasks.delete.error')) {
       return;
     }
 

@@ -215,6 +215,8 @@ export default {
     },
     validation: {
       emailTaken: 'This email is already taken',
+      statusNameTaken: 'A status with this name already exists',
+      labelNameTaken: 'A label with this name already exists',
     },
   },
 };

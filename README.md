@@ -16,29 +16,47 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/sergmit/backend-project-6.git
 cd backend-project-6
+cp -n .env.example .env
 ```
 
 ## Использование
 
+### Docker (быстрый старт)
+
 ```bash
-make setup      # .env, зависимости, сборка ассетов, миграции
 make docker-up  # Postgres + приложение + nginx: http://localhost:8080
-make test       # тесты (нужен поднятый Postgres)
 ```
 
-Подключение к Postgres задаётся строкой `DATABASE_URL` — если она задана (в том числе в проверке Хекслета), она имеет приоритет. Иначе используются отдельные переменные `DATABASE_*` из `.env.example`: `DATABASE_HOST` равен `db` (адрес Postgres в docker compose). Если запускаете `npm start` напрямую на хосте, переопределите его в `.env` на `localhost` (для `npm test` это делается автоматически).
+Контейнер `node` при старте сам ждёт Postgres, устанавливает зависимости, применяет миграции и собирает фронт (см. `docker/node/entrypoint.sh`).
+
+### Локально на хосте
+
+Нужен запущенный PostgreSQL. В `.env` задайте `DATABASE_HOST=localhost` (остальные `DATABASE_*` — под ваше окружение).
+
+```bash
+make setup   # зависимости, сборка ассетов, миграции
+npm start    # запуск сервера
+```
+
+`make setup` применяет миграции сразу, поэтому PostgreSQL должен быть доступен на момент запуска.
+
+### Тесты
+
+```bash
+make test    # тесты (нужен поднятый Postgres)
+```
+
+Подключение к Postgres задаётся строкой `DATABASE_URL` — если она задана (в том числе в проверке Хекслета), она имеет приоритет. Иначе используются отдельные переменные `DATABASE_*` из `.env.example`. Для `npm test` хост переопределяется на `localhost` автоматически.
 
 Инструменты разработки задаёт `mise.toml`: `mise install` ставит Node 22 и утилиты проверок. Git-хук ставится отдельно командой `make hooks` — он запускает только тесты перед push.
 
 ## CI
 
-- `.github/workflows/nodejs.yml` — сборка и тесты с сервисом Postgres, затем сборка Docker-образа без публикации.
-- `npm run lint` / `make lint` — ручные проверки (oxlint, oxfmt, а в `make lint` также rumdl, typos, jactionlint, hadolint и knip); в CI линтер не запускается. Для внешних утилит нужен `mise install`.
+- `.github/workflows/nodejs.yml` — линт, сборка и тесты с сервисом Postgres, затем сборка Docker-образа без публикации.
+- `npm run lint` (oxlint, oxfmt) выполняется в CI. `make lint` дополнительно запускает rumdl, typos, jactionlint, hadolint и knip — это ручные проверки, в CI они не входят. Для внешних утилит нужен `mise install`.
 - `.github/workflows/hexlet-check.yml` — автоматические тесты Хекслета, этот файл нельзя удалять или редактировать.
 
 ## Мониторинг ошибок (Sentry)

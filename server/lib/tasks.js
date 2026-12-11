@@ -15,12 +15,6 @@ const normalizeTaskData = (data) => {
   return values;
 };
 
-const assertName = (name) => {
-  if (typeof name !== 'string' || name.trim() === '') {
-    throw new Error('Name is required');
-  }
-};
-
 const splitLabels = (data) => {
   const { labelIds = [], ...taskData } = data;
   return {
@@ -87,8 +81,6 @@ export const findTaskById = async (id) => {
 };
 
 export const createTask = async (data) => {
-  assertName(data.name);
-
   const { taskData, labelIds } = splitLabels(data);
 
   return await db.transaction(async (tx) => {
@@ -99,8 +91,6 @@ export const createTask = async (data) => {
 };
 
 export const updateTask = async (id, data) => {
-  assertName(data.name);
-
   const { taskData, labelIds } = splitLabels(data);
 
   return await db.transaction(async (tx) => {

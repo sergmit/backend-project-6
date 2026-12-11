@@ -22,17 +22,17 @@
 | POST | `/session` | — | Alias аутентификации (совместимость с Hexlet) | `server/routes/session.js:27` |
 | DELETE | `/session` | `deleteSession` | Выход из системы (только для авторизованных) → `/` | `server/routes/session.js:40` |
 | GET | `/statuses` | `statuses` | Список статусов `statuses/index` (только для авторизованных) | `server/routes/statuses.js:26` |
-| GET | `/statuses/new` | `newStatus` | Форма создания статуса `statuses/new` (только для авторизованных) | `server/routes/statuses.js:34` |
-| POST | `/statuses` | `createStatus` | Валидация и создание статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:41` |
-| GET | `/statuses/:id/edit` | `editStatus` | Форма редактирования статуса `statuses/edit` (только для авторизованных) | `server/routes/statuses.js:59` |
-| PATCH | `/statuses/:id` | `updateStatus` | Обновление статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:74` |
-| DELETE | `/statuses/:id` | `deleteStatus` | Удаление статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:103` |
-| GET | `/labels` | `labels` | Список меток `labels/index` (только для авторизованных) | `server/routes/labels.js:26` |
-| GET | `/labels/new` | `newLabel` | Форма создания метки `labels/new` (только для авторизованных) | `server/routes/labels.js:34` |
-| POST | `/labels` | `createLabel` | Валидация и создание метки → `/labels` (только для авторизованных) | `server/routes/labels.js:41` |
-| GET | `/labels/:id/edit` | `editLabel` | Форма редактирования метки `labels/edit` (только для авторизованных) | `server/routes/labels.js:59` |
-| PATCH | `/labels/:id` | `updateLabel` | Обновление метки → `/labels` (только для авторизованных) | `server/routes/labels.js:74` |
-| DELETE | `/labels/:id` | `deleteLabel` | Удаление метки → `/labels` (только для авторизованных) | `server/routes/labels.js:103` |
+| GET | `/statuses/new` | `newStatus` | Форма создания статуса `statuses/new` (только для авторизованных) | `server/routes/statuses.js:30` |
+| POST | `/statuses` | `createStatus` | Валидация и создание статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:35` |
+| GET | `/statuses/:id/edit` | `editStatus` | Форма редактирования статуса `statuses/edit` (только для авторизованных) | `server/routes/statuses.js:70` |
+| PATCH | `/statuses/:id` | `updateStatus` | Обновление статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:85` |
+| DELETE | `/statuses/:id` | `deleteStatus` | Удаление статуса → `/statuses` (только для авторизованных) | `server/routes/statuses.js:129` |
+| GET | `/labels` | `labels` | Список меток `labels/index` (только для авторизованных) | `server/routes/labels.js:27` |
+| GET | `/labels/new` | `newLabel` | Форма создания метки `labels/new` (только для авторизованных) | `server/routes/labels.js:31` |
+| POST | `/labels` | `createLabel` | Валидация и создание метки → `/labels` (только для авторизованных) | `server/routes/labels.js:34` |
+| GET | `/labels/:id/edit` | `editLabel` | Форма редактирования метки `labels/edit` (только для авторизованных) | `server/routes/labels.js:67` |
+| PATCH | `/labels/:id` | `updateLabel` | Обновление метки → `/labels` (только для авторизованных) | `server/routes/labels.js:82` |
+| DELETE | `/labels/:id` | `deleteLabel` | Удаление метки → `/labels` (только для авторизованных) | `server/routes/labels.js:126` |
 | GET | `/tasks` | `tasks` | Список задач `tasks/index` (только для авторизованных); query `?myTasks=true` — фильтр по текущему пользователю, `?statusId=<id>` — фильтр по статусу, `?executorId=<id>` — фильтр по исполнителю, `?labelId=<id>` — фильтр по метке | `server/routes/tasks.js:168` |
 | GET | `/tasks/new` | `newTask` | Форма создания задачи `tasks/new` (только для авторизованных) | `server/routes/tasks.js:169` |
 | POST | `/tasks` | `createTask` | Валидация и создание задачи → `/tasks` (только для авторизованных) | `server/routes/tasks.js:174` |

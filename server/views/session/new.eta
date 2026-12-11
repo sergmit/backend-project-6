@@ -1,10 +1,8 @@
-<div class="card">
-  <div class="card-body p-5 bg-light">
-    <h1 class="mb-4"><%= it.t('views.session.new.signIn') %></h1>
-    <form action="<%= it.route('createSession') %>" method="post">
-      <%~ include('../mixins/input', { propertyName: 'email', type: 'text', label: it.t('views.users.email'), entity: {}, errors: {} }) %>
-      <%~ include('../mixins/input', { propertyName: 'password', type: 'password', label: it.t('views.users.password'), entity: {}, errors: {} }) %>
-      <button type="submit" class="btn btn-primary"><%= it.t('views.session.new.submit') %></button>
-    </form>
-  </div>
+<div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
+  <h1 class="mb-6 text-3xl font-bold"><%= it.t('views.session.new.signIn') %></h1>
+  <form action="<%= it.route('createSession') %>" method="post">
+    <%~ include('../mixins/input', { propertyName: 'email', type: 'text', label: it.t('views.users.email'), entity: {}, errors: {} }) %>
+    <%~ include('../mixins/input', { propertyName: 'password', type: 'password', label: it.t('views.users.password'), entity: {}, errors: {} }) %>
+    <input class="cursor-pointer rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700" type="submit" value="<%= it.t('views.session.new.submit') %>">
+  </form>
 </div>
